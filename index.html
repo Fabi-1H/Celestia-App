@@ -2008,14 +2008,21 @@ body.luka-on #player .player-icons-row button[title="Fila"] svg{opacity:0;}
   #overlayLyrics .lyrics-resume{bottom:20px;}
   .drawer{max-width:360px;}
   #overlayQueue .queue-pill-row{position:static;margin:10px 0 0;padding:0 0 4px;background:none;}
-  #player{max-width:none;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);column-gap:24px;align-content:start;padding:10px max(22px,var(--sai-r,env(safe-area-inset-right))) 18px max(22px,var(--sai-l,env(safe-area-inset-left)));}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;column-gap:10px;align-content:start;}
+  main > *{grid-column:1 / -1;}
+  main > .row{grid-column:auto;}
+  .ar-hero{height:170px;}
+  .ar-hero .ar-name{font-size:30px;}
+  #player{max-width:none;display:grid;grid-template-columns:min(calc(100vh - 66px),44vw) minmax(0,1fr);grid-auto-rows:max-content;column-gap:18px;row-gap:8px;align-content:start;padding:max(10px,var(--sai-t,0px)) max(20px,var(--sai-r,env(safe-area-inset-right))) 14px max(20px,var(--sai-l,env(safe-area-inset-left)));}
   #player > *{grid-column:1 / -1;}
-  #player .phead{margin-bottom:4px;}
-  #player .p-cover{grid-column:1;grid-row:2 / span 2;align-self:start;}
-  #player .p-cover .cover{width:min(100%,calc(100vh - 120px));margin:4px auto 8px;}
-  #player .p-lyr{grid-column:1;grid-row:4;}
-  #player .p-info{grid-column:2;grid-row:2 / span 3;align-self:start;}
-  #player .controls{margin:6px 0 10px;}
+  #player .phead{grid-column:2;grid-row:1;margin:0;padding-top:2px;}
+  #player .p-info{grid-column:2;grid-row:2;padding:10px 12px 8px;}
+  #player .p-lyr{grid-column:2;grid-row:3;margin:0;}
+  #player .player-icons-row{grid-column:2;grid-row:4;margin:0;}
+  #player .p-cover{grid-column:1;grid-row:1 / span 4;align-self:start;padding:8px;margin:0;box-sizing:border-box;}
+  #player .p-cover .cover{width:100%;margin:0 0 6px;}
+  #player .p-info .titlebar{margin-bottom:6px;}
+  #player .controls{margin:4px 0 4px;}
 }
 </style>
 </head>
@@ -5950,7 +5957,7 @@ function renderAppSettings(main){
       <div class="app-settings-row tone-row" data-txt="${escapeHtml(artNorm('Apariencia tono de grises fondo'))}" style="cursor:default;">${ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')}<div style="flex:1;min-width:0;"><div class="t">Apariencia</div><div class="s">Tono de grises de toda la app</div></div>
         <div class="tone-pick">${TONES.map(t=>`<button class="tone-sw ${toneNow()===t.id?'on':''}" onclick="setTone('${t.id}')"><i style="background:${t.sw}"></i><span>${t.name}</span></button>`).join('')}</div></div>
       ${NATIVE? row(ic('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'),'Buscar actualizaciones','Revisa si hay una versión nueva de Celestia para instalar',"checkUpdate(true)") : ''}
-      ${row(ic('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>'),'Acerca de y asistencia','Celestia 1.0 (interfaz 2026.12.14-c) — reproductor de música local. Toda tu música y estadísticas se guardan únicamente en este dispositivo. Si activas la búsqueda de imágenes o de letras, solo se consultan nombres de artistas, álbumes y canciones.',null)}
+      ${row(ic('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>'),'Acerca de y asistencia','Celestia 1.0 (interfaz 2026.12.14-i) — reproductor de música local. Toda tu música y estadísticas se guardan únicamente en este dispositivo. Si activas la búsqueda de imágenes o de letras, solo se consultan nombres de artistas, álbumes y canciones.',null)}
     </div>
   `;
 }
