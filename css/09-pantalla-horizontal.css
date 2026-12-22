@@ -1,0 +1,51 @@
+/* ===== Pantalla horizontal (celular girado): reproductor en dos columnas, navegación y mini compactos ===== */
+@media (orientation:landscape) and (max-height:560px){
+  #app{max-width:none;--rail:196px;padding-left:calc(var(--rail) + var(--sai-l,env(safe-area-inset-left,0px)));}
+  main{padding-left:20px;padding-right:max(20px,var(--sai-r,env(safe-area-inset-right)));padding-bottom:28px;}
+  nav.bottom{top:0;bottom:0;right:auto;width:calc(var(--rail) + var(--sai-l,env(safe-area-inset-left,0px)));flex-direction:column;justify-content:flex-start;align-items:stretch;gap:2px;border-top:none;border-right:1px solid var(--line);padding:calc(34px + var(--sai-t,0px)) 10px 140px calc(10px + var(--sai-l,env(safe-area-inset-left,0px)));overflow:hidden;}
+  nav.bottom button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:14px;font-size:15px;font-weight:600;padding:9px 10px;border-radius:12px;}
+  nav.bottom button .jpn,nav.bottom button .jp,nav.bottom button small{display:none;}
+  nav.bottom button svg{width:24px;height:24px;flex-shrink:0;}
+  #mini{z-index:21;--rs:46px;left:0;right:auto;bottom:0;width:calc(var(--rail) + var(--sai-l,env(safe-area-inset-left,0px)));max-width:none;margin:0;border-radius:0;flex-wrap:wrap;row-gap:8px;padding:8px 10px 10px calc(10px + var(--sai-l,env(safe-area-inset-left,0px)));box-shadow:none;border-top:1px solid var(--line);}
+  #mini .meta{flex:1 1 90px;}
+  #mini .mini-controls{flex:1 1 100%;justify-content:center;gap:14px;}
+  #mini .ctrl.play{width:52px;height:36px;}
+  #mini .ctrl.pill{width:34px;height:34px;}
+  .sheet{max-width:min(620px,92vw);max-height:94vh;padding-top:12px;}
+  .sheet.spm{max-height:94vh;}
+  #overlayLyrics .sheet{max-width:none;max-height:100%;}
+  #overlayLyrics .lyrics-fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,34%);grid-template-rows:auto minmax(0,1fr);column-gap:8px;}
+  #overlayLyrics .lyrics-fg > *{grid-column:1;}
+  #overlayLyrics .ly-top{grid-column:1 / -1;grid-row:1;padding-top:calc(8px + var(--sai-t,env(safe-area-inset-top,0px)));padding-left:max(14px,var(--sai-l,env(safe-area-inset-left,0px)));padding-right:max(14px,var(--sai-r,env(safe-area-inset-right,0px)));}
+  #overlayLyrics .lyrics-scroll{grid-column:1;grid-row:2;padding-left:max(24px,var(--sai-l,env(safe-area-inset-left,0px)));}
+  #overlayLyrics .ly-dock{grid-column:2;grid-row:2;align-self:center;margin:0 max(12px,var(--sai-r,env(safe-area-inset-right,0px))) 8px 0;}
+  #overlayLyrics .lyrics-resume{bottom:20px;}
+  .drawer{max-width:360px;}
+  #overlayQueue .queue-pill-row{position:static;margin:10px 0 0;padding:0 0 4px;background:none;}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;column-gap:10px;align-content:start;}
+  main > *{grid-column:1 / -1;}
+  main > .row{grid-column:auto;}
+  .ar-hero{height:170px;}
+  .ar-hero .ar-name{font-size:30px;}
+  #player{max-width:none;display:grid;grid-template-columns:min(calc(100vh - 66px),44vw) minmax(0,1fr);grid-auto-rows:max-content;column-gap:18px;row-gap:8px;align-content:start;padding:max(10px,var(--sai-t,0px)) max(20px,var(--sai-r,env(safe-area-inset-right))) 14px max(20px,var(--sai-l,env(safe-area-inset-left)));}
+  #player > *{grid-column:1 / -1;}
+  #player .p-stick{display:none;}
+  #player .phead{grid-column:2;grid-row:1;margin:0;padding-top:2px;}
+  #player .p-info{grid-column:2;grid-row:2;padding:10px 12px 8px;}
+  #player .p-lyr{grid-column:2;grid-row:3;margin:0;}
+  #player .player-icons-row{grid-column:2;grid-row:4;margin:0;}
+  #player .p-cover{grid-column:1;grid-row:1 / span 4;align-self:start;padding:8px;margin:0;box-sizing:border-box;}
+  #player .p-cover .cover{width:100%;margin:0 0 6px;}
+  #player .p-info .titlebar{margin-bottom:6px;}
+  #player .controls{margin:4px 0 4px;}
+  #player .phead #playerSourceName{display:none;}
+  #player .phead button{padding:4px;}
+  #player .p-info .titlebar .t{font-size:18px;line-height:1.2;}
+  #player .p-info .titlebar .s{margin-top:2px;font-size:13px;}
+  #player .p-info .titlebar .al{display:none;}
+  #player .p-info .progress{margin:2px 0 0;}
+  #player .p-info .controls{margin:2px 0 0;}
+  #player .p-info .controls .mid{gap:18px;}
+  #player .p-info .controls .play-btn{width:56px;height:56px;}
+  #player .p-lyr{padding-top:9px;padding-bottom:9px;}
+}

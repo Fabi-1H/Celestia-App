@@ -1,0 +1,146 @@
+/* ===== Tonos de gris ===== */
+html[data-tone="grafito"]{--bg:#161616;--bg-top:#1d1d1e;--surface:#202021;--surface-2:#2a2a2b;--surface-hover:#343435;--line:#3b3b3c;--tA:#303031;--tB:#252526;--tC:#1c1c1d;--tD:#151516;--pA:#4a4a4b;--pB:#2f2f30;--pC:#1d1d1e;--tS:#2c2c2d;--nav:rgba(26,26,27,.985);--mini:#1f1f20;}
+html[data-tone="ceniza"]{--bg:#212122;--bg-top:#29292a;--surface:#2b2b2c;--surface-2:#363637;--surface-hover:#404041;--line:#4a4a4b;--tA:#434344;--tB:#363637;--tC:#2b2b2c;--tD:#232324;--pA:#5c5c5d;--pB:#404041;--pC:#2c2c2d;--tS:#3d3d3e;--nav:rgba(40,40,41,.985);--mini:#303031;}
+html[data-tone="tinta"]{--bg:#050505;--bg-top:#0a0a0a;--surface:#0f0f0f;--surface-2:#181818;--surface-hover:#222;--line:#262626;--tA:#101010;--tB:#0a0a0a;--tC:#060606;--tD:#030303;--pA:#1c1c1c;--pB:#0e0e0e;--pC:#060606;--tS:#0f0f0f;--nav:rgba(5,5,5,.985);--mini:#0d0d0d;}
+html[data-tone="grafito"] #app,html[data-tone="ceniza"] #app,html[data-tone="tinta"] #app,
+html[data-tone="grafito"] .picker,html[data-tone="ceniza"] .picker,html[data-tone="tinta"] .picker{background:linear-gradient(180deg,var(--tA) 0%,var(--tB) 300px,var(--tC) 720px,var(--tD) 100%);}
+html[data-tone="grafito"] .sheet,html[data-tone="ceniza"] .sheet,html[data-tone="tinta"] .sheet{background:linear-gradient(180deg,var(--tS),var(--tC));}
+html[data-tone="grafito"] .drawer,html[data-tone="ceniza"] .drawer,html[data-tone="tinta"] .drawer{background:linear-gradient(180deg,var(--tA),var(--tC) 55%,var(--tD));}
+html[data-tone="grafito"] #player,html[data-tone="ceniza"] #player,html[data-tone="tinta"] #player{background:linear-gradient(180deg,var(--pA) 0%,var(--pB) 42%,var(--pC) 100%);}
+html[data-tone="grafito"] #overlayLyrics .lyrics-bg,html[data-tone="ceniza"] #overlayLyrics .lyrics-bg,html[data-tone="tinta"] #overlayLyrics .lyrics-bg{background:linear-gradient(180deg,var(--tA) 0%,var(--tB) 38%,var(--tD) 100%);}
+html[data-tone="grafito"] .picker::before,html[data-tone="ceniza"] .picker::before,html[data-tone="tinta"] .picker::before{background:linear-gradient(180deg,transparent,var(--tD) 70%);}
+html[data-tone="grafito"] nav.bottom,html[data-tone="ceniza"] nav.bottom,html[data-tone="tinta"] nav.bottom{background:var(--nav);}
+html[data-tone="grafito"] #mini,html[data-tone="ceniza"] #mini,html[data-tone="tinta"] #mini{background:var(--mini) !important;}
+html[data-tone="grafito"] .sp-sticky::before,html[data-tone="ceniza"] .sp-sticky::before,html[data-tone="tinta"] .sp-sticky::before{background:var(--tA);}
+.tone-row{flex-wrap:wrap;align-content:flex-start;row-gap:0;}
+.tone-pick{flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0 0 38px;}
+.tone-sw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--text-dim);font:inherit;font-size:11.5px;cursor:pointer;}
+.tone-sw i{display:block;width:100%;height:40px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);transition:transform .25s var(--ease-soft),border-color .25s;}
+.tone-sw:active i{transform:scale(.95);}
+.tone-sw.on{color:var(--text);}
+.tone-sw.on i{border-color:#ece8e7;box-shadow:0 0 0 2px rgba(236,232,231,.2);}
+.lb-autos{margin-top:18px;display:flex;flex-direction:column;gap:2px;}
+/* el banner del perfil se funde con el fondo en cualquier tono (sin línea recta abajo) */
+.pf-banner{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 52%,transparent 100%);}
+html[data-tone="grafito"] .pf-banner,html[data-tone="ceniza"] .pf-banner,html[data-tone="tinta"] .pf-banner{background:radial-gradient(120% 100% at 15% 0%,var(--pA) 0%,var(--tB) 55%,var(--tC) 100%) center/cover no-repeat;}
+html[data-tone="grafito"] .pf-banner::after,html[data-tone="ceniza"] .pf-banner::after,html[data-tone="tinta"] .pf-banner::after{background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 40%);}
+
+/* ===== Luka ===== */
+.lu-card{position:relative;overflow:hidden;display:flex;align-items:flex-start;margin:14px 0 0;padding:21px 142px 18px 18px;min-height:172px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 22px rgba(0,0,0,.26);cursor:pointer;transition:transform .3s var(--ease-soft),border-color 1.2s ease,box-shadow 1.2s ease,height .6s var(--ease-soft);}
+.lu-card:active{transform:scale(.985);}
+.lu-card.on{border-color:rgba(236,232,231,.34);box-shadow:0 8px 26px rgba(0,0,0,.3),0 0 34px rgba(236,232,231,.08);}
+.lu-bgjp{position:absolute;right:62px;bottom:-22px;font-family:var(--font-jp);font-size:112px;line-height:1;font-weight:700;color:rgba(255,255,255,.04);pointer-events:none;}
+.lu-art{position:absolute;right:8px;top:calc(50% - 60px);height:120px;aspect-ratio:1.0694;pointer-events:none;opacity:.42;transition:opacity 1.4s ease;}
+.lu-art img{position:absolute;display:block;max-width:none;}
+.lu-card.on .lu-art{opacity:1;animation:luFloat 7s ease-in-out infinite,luHalo 4.4s ease-in-out infinite;}
+/* gato de Luka: apagado quieto; en sesión, ojos que marean, burbujas que suben y bigotes que vibran */
+.lu-card.on .lu-eye.l{animation:luEyeA 4.8s ease-in-out infinite;}
+.lu-card.on .lu-eye.r{animation:luEyeB 5.6s ease-in-out infinite;}
+.lu-card.on .lu-bub{animation:luBub 3.8s ease-in-out infinite;}
+.lu-card.on .lu-bub.b2{animation-duration:3.1s;animation-delay:-.9s;} .lu-card.on .lu-bub.b3{animation-duration:2.6s;animation-delay:-1.7s;}
+.lu-w{transform-origin:var(--o);}
+.lu-card.on .lu-w{animation:luWh 2.2s ease-in-out infinite;}
+.lu-card.on .lu-w.w2{animation-delay:-.5s;} .lu-card.on .lu-w.w3{animation-delay:-1s;} .lu-card.on .lu-w.w5{animation-delay:-.7s;} .lu-card.on .lu-w.w6{animation-delay:-1.4s;}
+@keyframes luEyeA{0%,100%{transform:rotate(-16deg) scale(1);}50%{transform:rotate(16deg) scale(.94);}}
+@keyframes luEyeB{0%,100%{transform:rotate(18deg) scale(.95);}50%{transform:rotate(-18deg) scale(1);}}
+@keyframes luBub{0%,100%{transform:translate(0,0) scale(1);opacity:.55;}50%{transform:translate(2px,-9px) scale(1.12);opacity:1;}}
+@keyframes luWh{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(6deg);}}
+/* tres estados: apagada (apagón suave) · en sesión (respira y brilla) · hablando (pulso, halo y destellos rápidos) */
+.lu-line,.lu-sub,.lu-btn>*{transition:opacity .22s ease;}
+.lu-card.sw .lu-line,.lu-card.sw .lu-sub,.lu-card.sw .lu-btn>*{opacity:0;}
+@keyframes luHalo{0%,100%{filter:drop-shadow(0 0 0 rgba(236,232,231,0));}50%{filter:drop-shadow(0 0 12px rgba(236,232,231,.42));}}
+@keyframes luFloat{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-4px) rotate(.8deg);}}
+.lu-body{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.lu-kick{font-size:11.5px;letter-spacing:.22em;font-weight:700;color:var(--text-dim);}
+.lu-kick .jp{letter-spacing:.12em;margin-left:8px;font-size:1.02em;}
+.lu-line{font-family:var(--font-head);font-size:21px;line-height:1.14;font-weight:700;letter-spacing:-.01em;}
+.lu-row{display:flex;align-items:center;gap:12px;margin-top:6px;}
+.lu-sub{font-size:12.5px;color:var(--text-dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .22s ease,color .4s;}
+.lu-btn{flex:none;position:relative;width:46px;height:46px;border-radius:15px;border:0;background:#ece8e7;color:#141414;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.lu-btn svg{width:20px;height:20px;}
+.lu-eq{display:flex;align-items:flex-end;gap:3px;height:18px;}
+.lu-eq i{display:block;width:4px;border-radius:2px;background:#141414;animation:luEq 1s ease-in-out infinite;}
+.lu-eq i:nth-child(1){height:60%;animation-delay:-.2s;} .lu-eq i:nth-child(2){height:100%;animation-delay:-.5s;} .lu-eq i:nth-child(3){height:45%;animation-delay:-.8s;}
+@keyframes luEq{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
+@media (prefers-reduced-motion:reduce){.lu-card.on .lu-art,.lu-card.on .lu-eye,.lu-card.on .lu-bub,.lu-card.on .lu-w,.lu-eq i{animation:none !important;}}
+
+/* ===== Buscar: tarjetas de "Explorar todo" como cajones ===== */
+.xgrid{gap:10px;}
+.xcard{height:auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 13px 13px 15px;border-radius:20px;background:var(--box) !important;border:1px solid var(--box-line);color:var(--text);font-weight:600;}
+.xcard .xt{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.xcard .xt b{font-size:15px;font-weight:700;line-height:1.15;}
+.xcard .xt small{font-size:11.5px;font-weight:500;color:var(--text-dim);}
+.xcard .xk{font-family:var(--font-jp);font-size:11px;letter-spacing:.18em;color:var(--text-faint);}
+.xcard .xa{position:static;right:auto;bottom:auto;transform:none;width:54px;height:54px;flex-shrink:0;border-radius:15px;box-shadow:none;border:1px solid var(--box-line);background:var(--surface);}
+.xcard .xa-jp{display:flex;align-items:center;justify-content:center;font-family:var(--font-jp);font-size:26px;font-weight:700;color:rgba(255,255,255,.2);}
+/* ===== Cuadros de información del reproductor ===== */
+#player .artist-note-card{background:none;border-radius:0;overflow:visible;margin-bottom:10px;}
+#player .artist-banner{aspect-ratio:16/10;border-radius:18px;margin:2px 0 14px;border:1px solid var(--pboxl);}
+#player .artist-note-card .artist-note,#player .artist-note{background:none;border-radius:0;padding:0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.74);margin-bottom:10px;}
+#player .artist-note.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;}
+#player .artist-note-card .wiki-source{display:flex;align-items:center;justify-content:space-between;padding:0 0 8px;font-size:12px;}
+#player .wiki-source a{color:var(--text-dim);text-decoration:none;padding:6px 12px;border-radius:12px;background:var(--pbox);border:1px solid var(--pboxl);}
+#player .note-more{background:var(--pbox);border:1px solid var(--pboxl);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:12px;}
+#player .song-facts{margin-bottom:10px;}
+#player .sf-note{font-size:12.5px;line-height:1.45;color:var(--text-faint);margin-bottom:6px;}
+#player .song-facts .credits-row span:last-child{text-align:right;}
+
+/* ===== Perfil: globo de pensamiento, luna y filas ===== */
+/* nota flotante sobre la foto (diseño de las notas de Instagram, medido de la referencia): globo de esquinas suaves centrado sobre la foto,
+   que la toca apenas; colita curva a ~66% del ancho y un punto debajo. El color es el gris de los cajones de la app */
+.pf-avcol{width:112px;align-items:center;gap:0;}
+.pf-tag{position:relative;z-index:3;margin-bottom:-5px;max-width:140px;padding:8px 13px;border-radius:15px;background:#3a3436;border:none;color:#ece8e7;font-size:14px;font-weight:500;line-height:1.25;overflow:visible;text-overflow:clip;box-shadow:0 5px 14px rgba(0,0,0,.4);}
+.pf-tag>span{display:block;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pf-tag::before{content:'';position:absolute;left:calc(66% - 10px);top:calc(100% - 1px);width:20px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 9'%3E%3Cpath d='M0 0H20C15 1.2 11 3.5 7 9C4.5 5 2.5 1.8 0 0Z' fill='%233a3436'/%3E%3C/svg%3E") no-repeat center/100% 100%;}
+.pf-tag::after{content:'';position:absolute;left:calc(66% - 7px);top:calc(100% + 9px);width:8px;height:8px;border-radius:50%;background:#3a3436;box-shadow:0 2px 6px rgba(0,0,0,.4);}
+.pf-plus{display:flex;align-items:center;justify-content:center;}
+.pf-moon{font-family:var(--font-jp);font-size:17px;font-weight:700;line-height:1;color:#141414;}
+.pf-pls{margin-bottom:8px;}
+.pf-pl{flex:0 0 118px;cursor:pointer;}
+.pf-pl:active{transform:scale(.97);}
+.pf-pl-a{width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface-2);border:1px solid var(--box-line);}
+.pf-pl-a>*{width:100%;height:100%;}
+.pf-pl-t{font-size:14px;font-weight:600;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pf-pl-s{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.pf-arts{margin-bottom:8px;}
+.pf-ar{flex:0 0 80px;text-align:center;cursor:pointer;}
+.pf-ar:active{transform:scale(.96);}
+.pf-ar-a{width:76px;height:76px;border-radius:50%;overflow:hidden;margin:0 auto;background:var(--surface-2);border:1px solid var(--box-line);}
+.pf-ar-a>*{width:100%;height:100%;}
+.pf-ar-n{font-size:12.5px;font-weight:600;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pf-ar-s{font-size:11px;color:var(--text-dim);margin-top:1px;}
+.pf-empty{margin:18px 0 8px;padding:26px 20px;text-align:center;background:var(--box);border:1px solid var(--box-line);border-radius:22px;display:flex;flex-direction:column;gap:6px;color:var(--text-dim);font-size:13px;line-height:1.4;}
+.pf-empty .jp0{font-family:var(--font-jp);font-size:40px;color:rgba(255,255,255,.12);}
+.pf-empty b{color:var(--text);font-size:14.5px;}
+
+/* ===== Estadísticas: encabezado, gráfica y filas en cajones ===== */
+.st-hero{position:relative;overflow:hidden;margin:14px 0 12px;padding:18px 18px 20px;border-radius:24px;background:linear-gradient(160deg,#322c2d 0%,#262122 60%,#201c1d 100%);border:1px solid var(--box-line);}
+.st-kj{position:absolute;right:6px;bottom:-30px;font-family:var(--font-jp);font-size:132px;line-height:1;font-weight:700;color:rgba(255,255,255,.045);pointer-events:none;}
+.st-range{position:relative;display:inline-block;font-size:12.5px;font-weight:600;color:var(--text-dim);padding:6px 12px;border-radius:12px;background:var(--box);border:1px solid var(--box-line);}
+.st-headline{position:relative;font-family:var(--font-head);font-size:26px;font-weight:700;line-height:1.2;margin-top:14px;}
+.st-headline .accent-num{color:#fff;}
+.st-box{background:var(--box);border:1px solid var(--box-line);border-radius:22px;padding:16px 14px 12px;margin-bottom:12px;}
+.st-box .day-bar{background:rgba(255,255,255,.16);}
+.st-box .day-col.top .day-bar{background:var(--accent);}
+.st-box-h{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--text-dim);margin:0 4px 6px;}
+.st-box-h .jp{font-family:var(--font-jp);color:var(--text-faint);font-size:11px;letter-spacing:.14em;}
+.st-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.st-tiles.one{grid-template-columns:1fr;}
+.st-tile{background:var(--box);border:1px solid var(--box-line);border-radius:20px;padding:14px 15px;display:flex;flex-direction:column;gap:3px;min-width:0;}
+.st-tile small{font-size:12px;color:var(--text-dim);}
+.st-tile b{font-family:var(--font-head);font-size:21px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.st-tile span{font-size:12.5px;color:var(--text-dim);}
+.stats-rank-row{background:var(--box);border:1px solid var(--box-line);border-radius:22px;padding:10px 6px 10px 4px;margin-bottom:9px;}
+.stats-rank-row .art{width:64px;height:64px;border-radius:16px;}
+.stats-rank-row .art.round{border-radius:50%;}
+.stats-rank-row .rk{width:36px;}
+.stats-rank-row .meta{margin-left:12px;}
+.stats-rank-row .meta .t{font-size:15.5px;font-weight:600;}
+.stats-rank-row .meta .s{font-size:13px;}
+
+/* Luka activo: la fila queda con candado y no se puede modificar (la sorpresa es no saber qué sigue) */
+body.luka-on .q-add{display:none !important;}
+body.luka-on #player .player-icons-row button[title="Fila"]{background:var(--pbox) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%23ece8e7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E") center/19px no-repeat;}
+body.luka-on #player .player-icons-row button[title="Fila"] svg{opacity:0;}
+.pl-topbar{padding:calc(22px + var(--sai-t,env(safe-area-inset-top))) 0 12px;display:flex;align-items:center;}
+
