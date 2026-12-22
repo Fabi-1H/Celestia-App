@@ -203,11 +203,11 @@
     </div>
     <div class="eq-wrap"><div class="eq-scale"><span>+12</span><span>0</span><span>−12</span></div><div class="eq-bands" id="eqBands"></div></div>
     <div class="eq-presets" id="eqPresets"></div>
-    <div class="toggle-row" style="margin-top:12px;">
+    <div class="toggle-row cf-row">
       <span style="font-size:14px;font-weight:600;">Cross fade entre canciones</span>
       <div class="switch" id="cfSwitch" onclick="toggleCrossfade()"><div class="knob"></div></div>
     </div>
-    <div class="eq-presets" id="cfDurations" style="display:none;margin-top:0;"></div>
+    <div class="eq-presets cf-durs" id="cfDurations" style="display:none;"></div>
   </div></div>
 
   <div class="overlay" id="overlayPlaylistPicker"><div class="sheet">
@@ -400,46 +400,68 @@
     <div id="songPickerList"></div>
   </div></div>
 
-  <div class="overlay" id="overlayProfile"><div class="sheet">
-    <h3>Perfil <button onclick="closeOverlay('overlayProfile')">✕</button></h3>
-    <div style="display:flex;justify-content:center;margin-bottom:18px;">
-      <button id="photoPickBtn" onclick="document.getElementById('photoInput').click()"
-        style="width:96px;height:96px;border-radius:50%;background:var(--surface-2);border:none;overflow:hidden;position:relative;box-shadow:0 0 0 2px var(--accent-dim);">
-        <div id="photoPreview" style="width:100%;height:100%;"></div>
+  <div class="overlay" id="overlayProfile"><div class="sheet pe-sheet">
+    <h3>Editar perfil <button onclick="closeOverlay('overlayProfile')">✕</button></h3>
+    <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="handlePhotoInput(event)">
+    <input type="file" id="coverInput" class="hidden-input" accept="image/*" onchange="handleCoverInput(event)">
+    <input type="file" id="bannerInput" class="hidden-input" accept="image/*" onchange="handleBannerInput(event)">
+
+    <div class="pe-hero">
+      <button type="button" class="pe-banner" id="bannerPreview" onclick="document.getElementById('bannerInput').click()" aria-label="Cambiar banner">
+        <span class="pe-banner-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Cambiar banner</span>
       </button>
-      <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="handlePhotoInput(event)">
-      <input type="file" id="coverInput" class="hidden-input" accept="image/*" onchange="handleCoverInput(event)">
+      <button type="button" class="pe-banner-x" id="bannerClear" onclick="clearBanner()" aria-label="Quitar banner">✕</button>
+      <button type="button" class="pe-avatar" id="photoPickBtn" onclick="document.getElementById('photoInput').click()" aria-label="Cambiar foto">
+        <div id="photoPreview"></div>
+        <span class="pe-cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      </button>
+      <div class="pe-hero-tip">Toca la foto o el banner para cambiarlos</div>
     </div>
-    <div class="field">
-      <label>Banner</label>
-      <div id="bannerPreview" style="height:74px;border-radius:12px;background:var(--surface-2) center/cover no-repeat;margin-bottom:8px;"></div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn outline" style="padding:8px 16px;" onclick="document.getElementById('bannerInput').click()">Elegir imagen</button>
-        <button class="btn outline" style="padding:8px 16px;" onclick="clearBanner()">Quitar</button>
+
+    <div class="pe-card">
+      <label class="pe-f">
+        <span class="pe-lab"><b>Nombre</b><em id="cnt_profileNameInput">0/10</em></span>
+        <input id="profileNameInput" maxlength="10" placeholder="Tu nombre" oninput="peInput(this)">
+        <small>Letras, espacios y puntos</small>
+      </label>
+      <label class="pe-f">
+        <span class="pe-lab"><b>Usuario</b><em id="cnt_profileHandleInput">0/20</em></span>
+        <span class="pe-at"><i>@</i><input id="profileHandleInput" maxlength="20" placeholder="tu_usuario" autocapitalize="none" autocomplete="off" oninput="peInput(this)"></span>
+        <small>Letras, números, _ y .</small>
+      </label>
+      <label class="pe-f">
+        <span class="pe-lab"><b>Descripción</b><em id="cnt_profileBioInput">0/90</em></span>
+        <input id="profileBioInput" maxlength="90" placeholder="Cuéntanos algo de ti" oninput="peInput(this)">
+      </label>
+      <label class="pe-f">
+        <span class="pe-lab"><b>Etiqueta junto a tu foto</b><em id="cnt_profileTagInput">0/14</em></span>
+        <input id="profileTagInput" maxlength="14" placeholder="Ej.: Celestia ☾" oninput="peInput(this)">
+      </label>
+    </div>
+
+    <div class="pe-card">
+      <div class="pe-lab" style="margin-bottom:10px;"><b>Playlists en tu perfil</b><em id="featCount">0/3</em></div>
+      <div id="featuredPicker" class="pe-chips"></div>
+    </div>
+
+    <div class="pe-savebar"><button class="btn" style="width:100%" onclick="saveProfile()">Guardar perfil</button></div>
+  </div></div>
+
+  <div class="overlay" id="overlayCrop"><div class="sheet crop-sheet">
+    <h3><span id="cropTitle">Recortar imagen</span><button onclick="cropCancel()">✕</button></h3>
+    <div class="crop-stage" id="cropStage"><img id="cropImg" alt="" draggable="false"><i class="crop-grid"></i></div>
+    <div class="crop-side">
+      <div class="crop-hint" id="cropHint">Arrastra para mover y pellizca para acercar</div>
+      <div class="crop-zoom">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8.5 11h5"/></svg>
+        <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1" oninput="cropSetZoom(+this.value)" aria-label="Zoom">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8.5 11h5M11 8.5v5"/></svg>
       </div>
-      <input type="file" id="bannerInput" class="hidden-input" accept="image/*" onchange="handleBannerInput(event)">
+      <div class="crop-actions">
+        <button type="button" class="btn outline" onclick="cropCancel()">Cancelar</button>
+        <button type="button" class="btn" onclick="cropDone()">Listo</button>
+      </div>
     </div>
-    <div class="field">
-      <label>Nombre (máx. 10 caracteres — letras, espacios y puntos)</label>
-      <input id="profileNameInput" maxlength="10" placeholder="Tu nombre">
-    </div>
-    <div class="field">
-      <label>Usuario (letras, números, _ y . — máx. 20)</label>
-      <input id="profileHandleInput" maxlength="20" placeholder="tu_usuario" autocapitalize="none" autocomplete="off">
-    </div>
-    <div class="field">
-      <label>Descripción (máx. 90 caracteres)</label>
-      <input id="profileBioInput" maxlength="90" placeholder="Cuéntanos algo de ti">
-    </div>
-    <div class="field">
-      <label>Etiqueta junto a tu foto (máx. 14 caracteres)</label>
-      <input id="profileTagInput" maxlength="14" placeholder="Ej.: Celestia ☾">
-    </div>
-    <div class="field">
-      <label>Playlists en tu perfil (máx. 3)</label>
-      <div id="featuredPicker"></div>
-    </div>
-    <button class="btn" style="width:100%" onclick="saveProfile()">Guardar perfil</button>
   </div></div>
 
   <div class="overlay" id="overlayPlan"><div class="sheet">
