@@ -1,5 +1,5 @@
 # Compila el APK de Celestia (Android) en GitHub. Resultado: un enlace fijo de descarga.
-# Se ejecuta solo al subir cambios a index.html, o a mano desde Actions > "APK de Android" > Run workflow.
+# Se ejecuta solo al subir cambios a index.html, css/, js/, o a mano desde Actions > "APK de Android" > Run workflow.
 name: APK de Android
 
 on:
@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'css/**'
+      - 'js/**'
       - 'manifest.json'
       - 'launchericon-*.png'
       - '.github/workflows/android.yml'
@@ -49,7 +51,7 @@ jobs:
       - name: Preparar la app web
         run: |
           mkdir -p cap/www
-          cp index.html manifest.json launchericon-192x192.png launchericon-512x512.png cap/www/
+          cp -r index.html css js manifest.json launchericon-192x192.png launchericon-512x512.png cap/www/
           cat > cap/package.json <<'EOF_PKG'
           {"name":"celestia-android","version":"1.0.0","private":true}
           EOF_PKG
