@@ -1,4 +1,4 @@
-const CACHE_NAME = 'celestia-cache-v2';
+const CACHE_NAME = 'celestia-cache-v3';
 
 // Archivos propios de la app (se guardan al instalar)
 const PRECACHE_URLS = [
@@ -6,7 +6,29 @@ const PRECACHE_URLS = [
   './index.html',
   './manifest.json',
   './launchericon-192x192.png',
-  './launchericon-512x512.png'
+  './launchericon-512x512.png',
+  './css/01-base.css',
+  './css/02-secciones-y-ajustes.css',
+  './css/03-mini-y-reproductor.css',
+  './css/04-cajones-album-artista.css',
+  './css/05-letras-estadisticas-ventanas.css',
+  './css/06-biblioteca-e-inicio.css',
+  './css/07-tonos-luka-perfil.css',
+  './css/08-stage.css',
+  './css/09-pantalla-horizontal.css',
+  './js/01-estado-y-datos.js',
+  './js/02-imagenes-de-internet.js',
+  './js/03-modos-siguiendo-mensajes.js',
+  './js/04-navegacion-e-inicio.js',
+  './js/05-artistas.js',
+  './js/06-biblioteca-y-busqueda.js',
+  './js/07-estadisticas.js',
+  './js/08-letra-sincronizada-y-cola.js',
+  './js/09-reproductor-menus-y-letra.js',
+  './js/10-letra-auto-ecualizador-perfil.js',
+  './js/11-luka-playlists-archivos.js',
+  './js/12-identificar-android-sincronia.js',
+  './js/13-stage-e-inicio.js'
 ];
 
 // Librerías y tipografías externas: se guardan la primera vez que se usan
