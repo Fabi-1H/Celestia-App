@@ -48,4 +48,22 @@
   #player .p-info .controls .mid{gap:18px;}
   #player .p-info .controls .play-btn{width:56px;height:56px;}
   #player .p-lyr{padding-top:9px;padding-bottom:9px;}
+
+  /* Editar perfil en horizontal: banner y foto más bajos, para que quepan los campos */
+  .pe-hero{padding-bottom:30px;margin-bottom:10px;}
+  .pe-banner{height:64px;border-radius:14px;}
+  .pe-avatar{width:60px;height:60px;border-radius:19px;top:36px;left:14px;}
+  .pe-avatar #photoPreview{border-radius:16px;}
+  .pe-cam{width:24px;height:24px;border-radius:8px;right:-5px;bottom:-5px;}
+  .pe-hero-tip{left:88px;top:72px;}
+  .pe-savebar{padding-top:12px;padding-bottom:calc(10px + var(--sai-b,env(safe-area-inset-bottom)));}
+
+  /* Recortador en horizontal: imagen a la izquierda, controles a la derecha */
+  .crop-sheet{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center;max-width:min(720px,94vw);}
+  .crop-sheet h3{grid-column:1 / -1;margin-bottom:10px;}
+  .crop-sheet::before,.crop-sheet::after{display:none;}
+  .crop-stage{width:min(calc((100vh - 150px)*var(--ar)),56vw);margin:0;}
+  .crop-side{min-width:0;}
+  .pe-avatar{border-radius:50%;}
+  .pe-avatar #photoPreview{border-radius:50%;}
 }
