@@ -14,6 +14,8 @@ let songWikiCache = {};   // { "titulo|||artista": {...} | {notFound:true, ts} }
 let profile = {name:'Tú', photo:null, featured:[]};
 let pendingPhoto = null;
 let pendingBanner = null;
+let pendingBannerAnim = null;   // banner animado nuevo o ya guardado: {kind,mime,iw,ih,x,y,w,h,url,blob?}
+let bannerAnimURL = null;       // URL del banner animado guardado (se carga al abrir la app)
 
 /* Foto de perfil predeterminada: fondo gris con un símbolo japonés (音 = sonido). Es un dibujo vectorial: se ve nítido a cualquier tamaño. */
 function kLogoSVG(){
@@ -175,7 +177,7 @@ let __idbP = null;
 function idbOpen(){
   if(__idbP) return __idbP; // antes se abría una conexión nueva (y nunca se cerraba) en CADA operación
   __idbP = new Promise((resolve, reject)=>{
-    const req = indexedDB.open(CELESTIA_DB_NAME, 2);
+    const req = indexedDB.open(CELESTIA_DB_NAME, 3);
     req.onupgradeneeded = ()=>{
       const db = req.result;
       if(!db.objectStoreNames.contains(CELESTIA_DB_STORE)){
@@ -183,6 +185,9 @@ function idbOpen(){
       }
       if(!db.objectStoreNames.contains('artimg')){
         db.createObjectStore('artimg', {keyPath:'key'}); // fotos de artistas descargadas de internet
+      }
+      if(!db.objectStoreNames.contains('media')){
+        db.createObjectStore('media', {keyPath:'key'}); // archivos propios del usuario (banner animado)
       }
     };
     req.onsuccess = ()=>{
@@ -304,6 +309,21 @@ async function idbPutArt(key, data, manual){
     tx.objectStore('artimg').put({key, data, manual: !!manual});
   }catch(e){}
 }
+async function idbPutMedia(key, blob){
+  try{
+    const db = await idbOpen();
+    return await new Promise(res=>{ const tx = db.transaction('media','readwrite'); tx.objectStore('media').put({key, blob, mime:blob.type||''}); tx.oncomplete=()=>res(true); tx.onerror=tx.onabort=()=>res(false); });
+  }catch(e){ return false; }
+}
+async function idbGetMedia(key){
+  try{
+    const db = await idbOpen();
+    return await new Promise(res=>{ const r = db.transaction('media','readonly').objectStore('media').get(key); r.onsuccess=()=>res(r.result||null); r.onerror=()=>res(null); });
+  }catch(e){ return null; }
+}
+async function idbDeleteMedia(key){
+  try{ const db = await idbOpen(); db.transaction('media','readwrite').objectStore('media').delete(key); }catch(e){}
+}
 async function idbGetAllArt(){
   try{
     const db = await idbOpen();
@@ -337,6 +357,7 @@ async function loadState(){
   recentPlays = lsGet('celestia:recent', []);
   eqState = lsGet('miku:eq', eqState);
   profile = lsGet('miku:profile', profile);
+  try{ await loadBannerAnim(); }catch(e){}
   crossfadeState = lsGet('celestia:crossfade', crossfadeState);
 
   try{

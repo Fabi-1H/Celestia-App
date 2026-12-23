@@ -247,6 +247,7 @@ function renderProfileView(main){
   const bio = profBio(), tag = profTag();
   main.innerHTML = `
     <div class="pf-banner" ${bannerStyle}>
+      ${(profile.bannerAnim && bannerAnimURL)? bannerMediaHTML(profile.bannerAnim, bannerAnimURL) : ''}
       ${profile.banner? '' : '<div class="pf-kanji" aria-hidden="true">星</div>'}
       <button class="pf-nav back" aria-label="Atrás" onclick="showTab('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="pf-nav gear" aria-label="Configuración" onclick="goToAppSettings()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
@@ -282,6 +283,7 @@ function renderProfileView(main){
       <div class="hgrid pf-arts">${topArtists.map(x=>`<div class="pf-ar" onclick="openArtist('${encA(x.a)}')"><div class="pf-ar-a">${artistArt(x.a,76)}</div><div class="pf-ar-n">${escapeHtml(x.a)}</div><div class="pf-ar-s">${x.n} ${x.n===1?'vez':'veces'}</div></div>`).join('')}</div>` : ''}
     ${(!topSongs.length) ? `<div class="pf-empty"><span class="jp0">聴</span><b>Aún no hay reproducciones</b><span>Escucha música y aquí aparecerán tus canciones y artistas favoritos.</span></div>` : ''}
   `;
+  placeBannerMedia(main.querySelector('.pf-banner'));
 }
 
 let pendingFeatured = [];
@@ -310,7 +312,9 @@ function paintFeatured(){
 function openProfileEdit(){
   document.getElementById('profileNameInput').value = profile.name || '';
   pendingPhoto = profile.photo;
+  dropPendingAnimURL();
   pendingBanner = profile.banner || null;
+  pendingBannerAnim = (profile.bannerAnim && bannerAnimURL) ? Object.assign({}, profile.bannerAnim, {url:bannerAnimURL}) : null;
   pendingFeatured = (profile.featured||[]).filter(id=>playlists.some(p=>p.id===id)).slice(0,3);
   document.getElementById('profileHandleInput').value = (profile.handle || '');
   document.getElementById('profileBioInput').value = profBio();
@@ -322,18 +326,66 @@ function openProfileEdit(){
   const sh = document.querySelector('#overlayProfile .sheet'); if(sh) sh.scrollTop = 0;
   document.getElementById('overlayProfile').classList.add('show');
 }
+/* ---- banner animado: se guarda el archivo original (IndexedDB) y solo la zona elegida (x,y,w,h en fracciones) ---- */
+const BANNER_ANIM_MAX = 6*1024*1024, BANNER_ANIM_SECS = 10;
+function bannerMediaHTML(a, url){
+  const d = `data-crop='${JSON.stringify({iw:a.iw,ih:a.ih,x:a.x,y:a.y,w:a.w,h:a.h})}'`;
+  return a.kind==='video'
+    ? `<video class="bn-media" src="${url}" ${d} muted loop autoplay playsinline disablepictureinpicture></video>`
+    : `<img class="bn-media" src="${url}" ${d} alt="">`;
+}
+function placeBannerMedia(box){
+  const m = box && box.querySelector('.bn-media'); if(!m) return;
+  const W = box.clientWidth, H = box.clientHeight; if(!W || !H) return;
+  let c; try{ c = JSON.parse(m.dataset.crop); }catch(e){ return; }
+  const rw = c.w*c.iw, rh = c.h*c.ih, k = Math.max(W/rw, H/rh);
+  const cx = (c.x+c.w/2)*c.iw, cy = (c.y+c.h/2)*c.ih;
+  const w = c.iw*k, h = c.ih*k;
+  m.style.width = w+'px'; m.style.height = h+'px';
+  m.style.left = Math.min(0, Math.max(W-w, W/2-cx*k))+'px';
+  m.style.top  = Math.min(0, Math.max(H-h, H/2-cy*k))+'px';
+  if(m.tagName==='VIDEO'){ m.muted = true; const pr = m.play && m.play(); if(pr && pr.catch) pr.catch(()=>{}); }
+}
+window.addEventListener('resize', ()=>document.querySelectorAll('.pf-banner,.pe-banner').forEach(placeBannerMedia));
+async function loadBannerAnim(){
+  if(bannerAnimURL){ try{ URL.revokeObjectURL(bannerAnimURL); }catch(e){} bannerAnimURL = null; }
+  if(!profile || !profile.bannerAnim) return;
+  const rec = await idbGetMedia('banner');
+  if(rec && rec.blob) bannerAnimURL = URL.createObjectURL(rec.blob);
+}
+function dropPendingAnimURL(){
+  if(pendingBannerAnim && pendingBannerAnim.blob && pendingBannerAnim.url){ try{ URL.revokeObjectURL(pendingBannerAnim.url); }catch(e){} }
+}
 function paintBannerPreview(){
   const b=document.getElementById('bannerPreview'); if(!b) return;
+  b.querySelectorAll('.bn-media').forEach(n=>n.remove());
+  if(pendingBannerAnim && pendingBannerAnim.url){ b.insertAdjacentHTML('afterbegin', bannerMediaHTML(pendingBannerAnim, pendingBannerAnim.url)); placeBannerMedia(b); }
   b.style.backgroundImage = pendingBanner ? `url('${pendingBanner}')` : 'none';
   b.classList.toggle('has', !!pendingBanner);
   const x=document.getElementById('bannerClear'); if(x) x.style.display = pendingBanner ? 'flex' : 'none';
 }
-function clearBanner(){ pendingBanner = null; paintBannerPreview(); }
-function handleBannerInput(e){
+function clearBanner(){ dropPendingAnimURL(); pendingBanner = null; pendingBannerAnim = null; paintBannerPreview(); }
+async function handleBannerInput(e){
   const file = e.target.files[0]; e.target.value = '';
   if(!file) return;
-  openCrop(file, {title:'Recortar banner', aspect:800/360, outW:800, outH:360, quality:0.8, hint:'Elige la parte del banner que quieres mostrar',
-    onDone:(url)=>{ pendingBanner = url; paintBannerPreview(); }});
+  const isVideo = /^video\//.test(file.type);
+  let animated = isVideo || file.type==='image/gif';
+  if(!animated && file.type==='image/webp'){
+    try{ animated = /ANIM/.test(String.fromCharCode.apply(null, new Uint8Array(await file.slice(0,4096).arrayBuffer()))); }catch(_){}
+  }
+  if(animated && file.size > BANNER_ANIM_MAX){
+    showToast('Pesa '+(file.size/1048576).toFixed(1)+' MB: el máximo para un banner animado es '+(BANNER_ANIM_MAX/1048576)+' MB');
+    return;
+  }
+  openCrop(file, {title:'Recortar banner', aspect:800/360, outW:800, outH:360, quality:0.8,
+    hint: animated ? 'Se verá animado. Elige la parte que quieres mostrar' : 'Elige la parte del banner que quieres mostrar',
+    anim: animated ? (isVideo?'video':'image') : null, maxSeconds:BANNER_ANIM_SECS,
+    onDone:(url, extra)=>{
+      dropPendingAnimURL();
+      if(extra && extra.anim) pendingBannerAnim = Object.assign({}, extra.anim, {url:URL.createObjectURL(file), blob:file});
+      else pendingBannerAnim = null;
+      pendingBanner = url; paintBannerPreview();
+    }});
 }
 function toggleFeatured(id){
   if(pendingFeatured.includes(id)){ pendingFeatured = pendingFeatured.filter(x=>x!==id); }
@@ -351,26 +403,42 @@ function handlePhotoInput(e){
 }
 
 /* ============ RECORTADOR DE IMÁGENES (foto de perfil y banner) ============
-   openCrop(archivo, {aspect, outW, outH, quality, circle, title, hint, onDone(dataURL)})
+   openCrop(archivo, {aspect, outW, outH, quality, circle, title, hint, anim:null|'image'|'video', maxSeconds, onDone(dataURL, extra)})
    La imagen se arrastra y se acerca (pellizco, rueda o deslizador); al terminar se recorta
-   exactamente lo que se ve en el recuadro. Para banners animados (GIF/video) más adelante,
-   este es el punto donde se separaría el archivo animado del recorte estático. */
+   exactamente lo que se ve en el recuadro. Si el archivo es animado (GIF, WebP animado o video),
+   dataURL es solo un cuadro fijo y extra.anim lleva la zona elegida (x,y,w,h en fracciones del original). */
 let __crop = null;
 function openCrop(file, o){
-  const url = URL.createObjectURL(file), img = new Image();
-  img.onload = ()=>{ cropStart(img, url, o); };
-  img.onerror = ()=>{ URL.revokeObjectURL(url); showToast('No se pudo abrir esa imagen'); };
+  const url = URL.createObjectURL(file);
+  const fail = (m)=>{ URL.revokeObjectURL(url); showToast(m); };
+  if(o.anim==='video'){
+    const v = document.getElementById('cropVid');
+    v.onloadeddata = ()=>{
+      if(o.maxSeconds && v.duration > o.maxSeconds+0.5){ fail('El video dura '+Math.round(v.duration)+' s: el máximo es '+o.maxSeconds+' s'); return; }
+      if(!v.videoWidth){ fail('No se pudo abrir ese video'); return; }
+      cropStart(v, v, url, o, v.videoWidth, v.videoHeight);
+    };
+    v.onerror = ()=>fail('No se pudo abrir ese video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.src = url;
+    return;
+  }
+  const img = new Image();
+  img.onload = ()=>{ cropStart(img, document.getElementById('cropImg'), url, o, img.naturalWidth, img.naturalHeight); };
+  img.onerror = ()=>fail('No se pudo abrir esa imagen');
   img.src = url;
 }
-function cropStart(img, url, o){
-  const st = document.getElementById('cropStage'), im = document.getElementById('cropImg');
-  __crop = {img, url, o, zoom:1, ox:0, oy:0, sc:1, sw:0, sh:0, ptr:new Map(), pinch:0};
+function cropStart(el, view, url, o, iw, ih){
+  const st = document.getElementById('cropStage');
+  const im = document.getElementById('cropImg'), vd = document.getElementById('cropVid');
+  __crop = {el, view, url, o, iw, ih, zoom:1, ox:0, oy:0, sc:1, sw:0, sh:0, ptr:new Map(), pinch:0};
   document.getElementById('cropTitle').textContent = o.title || 'Recortar imagen';
   document.getElementById('cropHint').textContent = o.hint || 'Arrastra para mover y pellizca para acercar';
   st.style.setProperty('--ar', o.aspect);
   st.classList.toggle('circle', !!o.circle);
   document.getElementById('cropZoom').value = 1;
-  im.src = url; im.style.width = img.naturalWidth+'px'; im.style.height = img.naturalHeight+'px';
+  if(view===im){ im.src = url; im.style.display = 'block'; vd.style.display = 'none'; }
+  else { vd.style.display = 'block'; im.style.display = 'none'; try{ vd.play(); }catch(_){} }
+  view.style.width = iw+'px'; view.style.height = ih+'px';
   document.getElementById('overlayCrop').classList.add('show');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ cropLayout(true); }));
   cropBind(st);
@@ -380,24 +448,22 @@ function cropLayout(center){
   const st = document.getElementById('cropStage');
   c.sw = st.clientWidth; c.sh = st.clientHeight;
   if(!c.sw || !c.sh) return;
-  const iw = c.img.naturalWidth, ih = c.img.naturalHeight;
-  const base = Math.max(c.sw/iw, c.sh/ih);
+  const base = Math.max(c.sw/c.iw, c.sh/c.ih);
   c.sc = base*c.zoom;
-  if(center){ c.ox = (c.sw-iw*c.sc)/2; c.oy = (c.sh-ih*c.sc)/2; }
+  if(center){ c.ox = (c.sw-c.iw*c.sc)/2; c.oy = (c.sh-c.ih*c.sc)/2; }
   cropApply();
 }
 function cropApply(){
   const c = __crop; if(!c) return;
-  const iw = c.img.naturalWidth, ih = c.img.naturalHeight;
-  c.ox = Math.min(0, Math.max(c.sw-iw*c.sc, c.ox));
-  c.oy = Math.min(0, Math.max(c.sh-ih*c.sc, c.oy));
-  document.getElementById('cropImg').style.transform = `translate(${c.ox}px,${c.oy}px) scale(${c.sc})`;
+  c.ox = Math.min(0, Math.max(c.sw-c.iw*c.sc, c.ox));
+  c.oy = Math.min(0, Math.max(c.sh-c.ih*c.sc, c.oy));
+  c.view.style.transform = `translate(${c.ox}px,${c.oy}px) scale(${c.sc})`;
 }
 function cropSetZoom(z, cx, cy){
   const c = __crop; if(!c || !c.sw) return;
   z = Math.min(4, Math.max(1, z));
   if(cx==null){ cx = c.sw/2; cy = c.sh/2; }
-  const iw = c.img.naturalWidth, ih = c.img.naturalHeight, base = Math.max(c.sw/iw, c.sh/ih);
+  const base = Math.max(c.sw/c.iw, c.sh/c.ih);
   const px = (cx-c.ox)/c.sc, py = (cy-c.oy)/c.sc;     // punto de la imagen bajo el dedo
   c.zoom = z; c.sc = base*z;
   c.ox = cx-px*c.sc; c.oy = cy-py*c.sc;
@@ -433,24 +499,30 @@ function cropBind(st){
 function cropEnd(){
   if(__crop){ try{ URL.revokeObjectURL(__crop.url); }catch(_){} }
   __crop = null;
-  document.getElementById('cropImg').removeAttribute('src');
+  const im = document.getElementById('cropImg'), vd = document.getElementById('cropVid');
+  im.removeAttribute('src');
+  try{ vd.pause(); }catch(_){}
+  vd.removeAttribute('src'); try{ vd.load(); }catch(_){}
+  vd.onloadeddata = vd.onerror = null;
 }
 function cropCancel(){ closeOverlay('overlayCrop'); setTimeout(cropEnd, 350); }
 function cropDone(){
   const c = __crop; if(!c) return;
-  const {o, img} = c;
+  const o = c.o;
   const cv = document.createElement('canvas'); cv.width = o.outW; cv.height = o.outH;
   const ctx = cv.getContext('2d');
   ctx.fillStyle = '#111'; ctx.fillRect(0,0,o.outW,o.outH);
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, -c.ox/c.sc, -c.oy/c.sc, c.sw/c.sc, c.sh/c.sc, 0, 0, o.outW, o.outH);
+  ctx.drawImage(c.el, -c.ox/c.sc, -c.oy/c.sc, c.sw/c.sc, c.sh/c.sc, 0, 0, o.outW, o.outH);
   let url = '';
   try{ url = cv.toDataURL('image/jpeg', o.quality||0.85); }catch(e){ showToast('No se pudo recortar la imagen'); return; }
+  const extra = o.anim ? {anim:{kind:o.anim, mime:'', iw:c.iw, ih:c.ih, x:-c.ox/c.sc/c.iw, y:-c.oy/c.sc/c.ih, w:c.sw/c.sc/c.iw, h:c.sh/c.sc/c.ih}} : null;
   closeOverlay('overlayCrop');
-  try{ o.onDone && o.onDone(url); }catch(e){}
+  try{ o.onDone && o.onDone(url, extra); }catch(e){}
   setTimeout(cropEnd, 350);
 }
 window.addEventListener('resize', ()=>{ if(__crop) cropLayout(false); });
+
 async function saveProfile(){
   const name = document.getElementById('profileNameInput').value.trim();
   if(name && !/^[A-Za-zÀ-ÿ .]{1,10}$/.test(name)){
@@ -464,6 +536,17 @@ async function saveProfile(){
   profile.tag = document.getElementById('profileTagInput').value.trim().slice(0,14);
   profile.banner = pendingBanner || undefined;
   profile.featured = pendingFeatured.slice(0,3);
+  // banner animado: archivo nuevo, el mismo de antes, o ninguno
+  if(pendingBannerAnim && pendingBannerAnim.blob){
+    const ok = await idbPutMedia('banner', pendingBannerAnim.blob);
+    if(ok){
+      const m = pendingBannerAnim;
+      profile.bannerAnim = {kind:m.kind, mime:(m.blob.type||''), iw:m.iw, ih:m.ih, x:m.x, y:m.y, w:m.w, h:m.h};
+      await loadBannerAnim();
+    } else { profile.bannerAnim = undefined; showToast('No se pudo guardar el banner animado; se usó una imagen fija'); }
+  } else if(!pendingBannerAnim && profile.bannerAnim){
+    profile.bannerAnim = undefined; await idbDeleteMedia('banner'); await loadBannerAnim();
+  }
   profile.name = name || profile.name || 'Tú';
   profile.photo = pendingPhoto;
   await saveProfileState();
