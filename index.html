@@ -404,7 +404,7 @@
     <h3>Editar perfil <button onclick="closeOverlay('overlayProfile')">✕</button></h3>
     <input type="file" id="photoInput" class="hidden-input" accept="image/*" onchange="handlePhotoInput(event)">
     <input type="file" id="coverInput" class="hidden-input" accept="image/*" onchange="handleCoverInput(event)">
-    <input type="file" id="bannerInput" class="hidden-input" accept="image/*" onchange="handleBannerInput(event)">
+    <input type="file" id="bannerInput" class="hidden-input" accept="image/*,video/mp4,video/webm" onchange="handleBannerInput(event)">
 
     <div class="pe-hero">
       <button type="button" class="pe-banner" id="bannerPreview" onclick="document.getElementById('bannerInput').click()" aria-label="Cambiar banner">
@@ -449,7 +449,7 @@
 
   <div class="overlay" id="overlayCrop"><div class="sheet crop-sheet">
     <h3><span id="cropTitle">Recortar imagen</span><button onclick="cropCancel()">✕</button></h3>
-    <div class="crop-stage" id="cropStage"><img id="cropImg" alt="" draggable="false"><i class="crop-grid"></i></div>
+    <div class="crop-stage" id="cropStage"><img id="cropImg" alt="" draggable="false"><video id="cropVid" muted loop playsinline disablepictureinpicture style="display:none"></video><i class="crop-grid"></i></div>
     <div class="crop-side">
       <div class="crop-hint" id="cropHint">Arrastra para mover y pellizca para acercar</div>
       <div class="crop-zoom">
