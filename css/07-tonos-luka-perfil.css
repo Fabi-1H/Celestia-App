@@ -192,7 +192,7 @@ body.luka-on #player .player-icons-row button[title="Fila"] svg{opacity:0;}
 .crop-sheet{padding-bottom:calc(22px + var(--sai-b,env(safe-area-inset-bottom)));overflow:hidden;max-height:none;}
 .crop-stage{--ar:1;position:relative;width:min(100%,calc((100vh - 260px)*var(--ar)));aspect-ratio:var(--ar);margin:0 auto 14px;border-radius:18px;overflow:hidden;background:#0c0b0b;border:1px solid var(--box-line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
 .crop-stage:active{cursor:grabbing;}
-.crop-stage img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none;will-change:transform;}
+.crop-stage img,.crop-stage video{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none;will-change:transform;}
 .crop-grid{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.28) calc(33.33% - .5px),rgba(255,255,255,.28) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.28) calc(66.66% - .5px),rgba(255,255,255,.28) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
   linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.28) calc(33.33% - .5px),rgba(255,255,255,.28) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.28) calc(66.66% - .5px),rgba(255,255,255,.28) calc(66.66% + .5px),transparent calc(66.66% + .5px));}
@@ -203,3 +203,7 @@ body.luka-on #player .player-icons-row button[title="Fila"] svg{opacity:0;}
 .crop-zoom input{flex:1;min-width:0;accent-color:#ece8e7;}
 .crop-actions{display:flex;gap:10px;}
 .crop-actions .btn{flex:1;}
+
+/* banner animado (video / GIF / WebP): ocupa el banner y queda debajo de los degradados y botones */
+.bn-media{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;z-index:0;object-fit:fill;}
+.pe-banner-hint{z-index:1;}
