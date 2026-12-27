@@ -205,5 +205,14 @@ body.luka-on #player .player-icons-row button[title="Fila"] svg{opacity:0;}
 .crop-actions .btn{flex:1;}
 
 /* banner animado (video / GIF / WebP): ocupa el banner y queda debajo de los degradados y botones */
-.bn-media{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;z-index:0;object-fit:fill;}
+.bn-media{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;z-index:0;object-fit:fill;opacity:0;transition:opacity .35s ease;}
+.bn-media.on{opacity:1;}
+/* sin controles ni botón de play nativo del sistema */
+.bn-media::-webkit-media-controls,.bn-media::-webkit-media-controls-start-playback-button,.bn-media::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none;}
 .pe-banner-hint{z-index:1;}
+
+/* Menú lateral: las playlists destacadas ya no se aprietan ni se cortan */
+.drawer > *{flex-shrink:0;}
+.drawer-featured{flex-wrap:wrap;overflow:visible;gap:8px;margin:12px 0 4px;}
+.drawer-featured:empty{display:none;}
+.drawer-featured .chip{max-width:100%;padding:9px 14px;border-radius:14px;background:var(--box);border:1px solid var(--box-line);color:var(--text);font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
