@@ -327,11 +327,12 @@ function openProfileEdit(){
   document.getElementById('overlayProfile').classList.add('show');
 }
 /* ---- banner animado: se guarda el archivo original (IndexedDB) y solo la zona elegida (x,y,w,h en fracciones) ---- */
+const BN_BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; // póster transparente: evita el icono gris de "play" de Android mientras carga
 const BANNER_ANIM_MAX = 6*1024*1024, BANNER_ANIM_SECS = 10;
 function bannerMediaHTML(a, url){
   const d = `data-crop='${JSON.stringify({iw:a.iw,ih:a.ih,x:a.x,y:a.y,w:a.w,h:a.h})}'`;
   return a.kind==='video'
-    ? `<video class="bn-media" src="${url}" ${d} muted loop autoplay playsinline disablepictureinpicture></video>`
+    ? `<video class="bn-media" src="${url}" poster="${BN_BLANK}" ${d} muted loop autoplay playsinline preload="auto" disablepictureinpicture></video>`
     : `<img class="bn-media" src="${url}" ${d} alt="">`;
 }
 function placeBannerMedia(box){
@@ -344,6 +345,12 @@ function placeBannerMedia(box){
   m.style.width = w+'px'; m.style.height = h+'px';
   m.style.left = Math.min(0, Math.max(W-w, W/2-cx*k))+'px';
   m.style.top  = Math.min(0, Math.max(H-h, H/2-cy*k))+'px';
+  if(!m._wired){
+    m._wired = true;
+    const show = ()=>m.classList.add('on');
+    if(m.tagName==='VIDEO'){ m.addEventListener('loadeddata', show); m.addEventListener('playing', show); if(m.readyState>=2) show(); }
+    else { m.addEventListener('load', show); if(m.complete && m.naturalWidth) show(); }
+  }
   if(m.tagName==='VIDEO'){ m.muted = true; const pr = m.play && m.play(); if(pr && pr.catch) pr.catch(()=>{}); }
 }
 window.addEventListener('resize', ()=>document.querySelectorAll('.pf-banner,.pe-banner').forEach(placeBannerMedia));
